@@ -33,7 +33,7 @@ support: https://github.com/mautrix/whatsapp/issues
 
 port: 8464
 gallery: []
-icon: ""
+icon: https://cdn.simpleicons.org/whatsapp
 path: "/"
 
 defaultUsername: ""

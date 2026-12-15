@@ -39,7 +39,7 @@ support: https://github.com/matrix-construct/tuwunel/issues
 
 port: 8463
 gallery: []
-icon: https://raw.githubusercontent.com/matrix-construct/tuwunel/main/tuwunel.svg
+icon: https://cdn.simpleicons.org/matrix
 path: "/_matrix/client/versions"
 
 defaultUsername: ""
