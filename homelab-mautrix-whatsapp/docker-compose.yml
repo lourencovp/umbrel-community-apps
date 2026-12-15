@@ -1,0 +1,13 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: homelab-mautrix-whatsapp_bridge_1
+      APP_PORT: 29318
+
+  bridge:
+    image: dock.mau.dev/mautrix/whatsapp:latest
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data:/data

@@ -1,0 +1,46 @@
+manifestVersion: 1
+id: homelab-mautrix-whatsapp
+storage:
+  dataRoot: data
+category: social
+name: WhatsApp Bridge (mautrix-whatsapp)
+version: "latest"
+tagline: Bridge WhatsApp into your private Matrix homeserver
+description: >-
+  mautrix-whatsapp connects a WhatsApp account (personal or Business — it
+  links the same way WhatsApp Web does, so there is no paywall or
+  subscription gate) to your Tuwunel/Matrix homeserver, so WhatsApp chats
+  show up as normal rooms in any Matrix client.
+
+  This is a multi-step setup that needs manual intervention each step (the
+  README in this repo walks through it): the container writes a default
+  config.yaml on first boot and exits, needs the homeserver address/domain
+  filled in by hand, generates a registration.yaml on the next boot, which
+  then has to be registered on the homeserver's admin room before the
+  bridge actually starts serving. It will show as repeatedly
+  restarting/crash-looping in Umbrel during this setup window — that is
+  expected, not a fault.
+
+  Requires TUWUNEL_ALLOW_FEDERATION or not — doesn't matter, bridging is
+  local to this homeserver and works regardless of federation.
+releaseNotes: ""
+
+developer: mautrix / Tulir Asokan
+website: https://docs.mau.fi/bridges/go/whatsapp/index.html
+dependencies: []
+repo: https://github.com/mautrix/whatsapp
+support: https://github.com/mautrix/whatsapp/issues
+
+port: 8464
+gallery: []
+icon: ""
+path: "/"
+
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: false
+
+environment: []
+
+submitter: homelab
+submission: ""
