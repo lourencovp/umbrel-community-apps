@@ -1,0 +1,70 @@
+manifestVersion: 1
+id: homelab-tuwunel
+storage:
+  dataRoot: data
+category: social
+name: Tuwunel (Matrix Homeserver)
+version: "2.1.0"
+tagline: Private self-hosted Matrix homeserver
+description: >-
+  Tuwunel is a lightweight, Rust-based Matrix homeserver (the official
+  successor to conduwuit). It runs as a single container with an embedded
+  database, so there is no separate Postgres/MySQL service to maintain.
+
+  IMPORTANT: before first use, open this app's Settings in Umbrel and set
+  TUWUNEL_SERVER_NAME to your own domain's Matrix subdomain (e.g.
+  matrix.yourdomain.com). This value becomes part of every account's
+  permanent Matrix ID and cannot be changed later without a full data reset,
+  so set it correctly before registering any accounts.
+
+  This default configuration is for private, non-federated use only: it is
+  not reachable from the wider Matrix network, only from clients on your own
+  network (Element X, Element Web, FluffyChat, etc. pointed at this server).
+  Federation can be turned on later from Settings once DNS/TLS is ready for
+  your domain, with no need to reset accounts or history.
+
+  Registration is open but gated behind a token so only people who have the
+  token (shown as this app's password in Umbrel) can create an account. Turn
+  TUWUNEL_ALLOW_REGISTRATION off once every intended account has registered.
+
+  The first account ever registered on a fresh server automatically becomes
+  the server admin.
+releaseNotes: ""
+
+developer: Matrix Construct
+website: https://tuwunel.chat
+dependencies: []
+repo: https://github.com/matrix-construct/tuwunel
+support: https://github.com/matrix-construct/tuwunel/issues
+
+port: 8463
+gallery: []
+icon: https://raw.githubusercontent.com/matrix-construct/tuwunel/main/tuwunel.svg
+path: "/_matrix/client/versions"
+
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: false
+
+environment:
+  - name: TUWUNEL_SERVER_NAME
+    services: ["homeserver"]
+    default: "matrix.example.com"
+    note: >-
+      Set this to your own Matrix subdomain BEFORE registering any accounts.
+      It cannot be changed later without wiping all data.
+  - name: TUWUNEL_ALLOW_REGISTRATION
+    services: ["homeserver"]
+    default: "true"
+    note: >-
+      Set to "false" once every intended account has registered, to stop
+      anyone else from registering with the token.
+  - name: TUWUNEL_ALLOW_FEDERATION
+    services: ["homeserver"]
+    default: "false"
+    note: >-
+      Leave as "false" until DNS + TLS are set up for your Matrix domain
+      (port 8448 reachable, or a .well-known delegation).
+
+submitter: homelab
+submission: ""
